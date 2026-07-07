@@ -13,9 +13,7 @@ import {
   Send,
   ShoppingBag,
   Star,
-  Timer,
   Utensils,
-  Wheat,
   X,
 } from 'lucide-react'
 import heroPizza from './assets/hero-pizza.jpg'
@@ -23,18 +21,27 @@ import margheritaPizza from './assets/pizza-margherita.jpg'
 import pepperoniPizza from './assets/pizza-pepperoni.jpg'
 import sweetPizza from './assets/pizza-doce.jpg'
 import storefrontImage from './assets/fachada-pizzaria.jpg'
-import ifoodLogoRed from './assets/ifood-43.svg'
 import ifoodLogoWhite from './assets/Ifood White Logo PNG - 3000x3000.png'
+import food99Logo from './assets/99-food-logo-3-768x860.png'
+import keetaLogo from './assets/keeta-seeklogo.png'
+import instagramLogo from './assets/instagram-new-2022-seeklogo.svg'
+import whatsappLogo from './assets/whatsapp.png'
 
 const digitalMenuUrl = 'https://example.com/cardapio-lorem-ipsum'
 const ifoodUrl = 'https://www.ifood.com.br/delivery/pizzaria-lorem-ipsum'
+const food99Url = 'https://99food.com.br'
+const keetaUrl = 'https://www.keeta.com'
+const whatsappUrl =
+  'https://wa.me/5500000000000?text=Ola%2C%20quero%20falar%20com%20a%20Pizzaria%20Lorem%20Ipsum'
+const reservationWhatsappUrl =
+  'https://wa.me/5500000000000?text=Ola%2C%20quero%20fazer%20uma%20reserva%20na%20Pizzaria%20Lorem%20Ipsum'
 const mapsUrl = 'https://maps.google.com'
 const instagramUrl = 'https://instagram.com'
 
 const navItems = [
   { label: 'Cardápio', href: '#cardapio' },
-  { label: 'Promoções', href: '#promocao' },
-  { label: 'Sobre', href: '#diferenciais' },
+  { label: 'Apps', href: '#apps' },
+  { label: 'Contatos', href: '#contatos' },
   { label: 'Localização', href: '#localizacao' },
 ]
 
@@ -83,22 +90,100 @@ const highlights = [
     icon: BadgeCheck,
   },
   {
-    value: '48h',
-    title: 'Massa lenta',
-    text: 'Longa fermentação para borda leve, aerada e crocante.',
-    icon: Wheat,
+    value: 'LOREM15',
+    title: 'Primeira compra',
+    text: 'Cupom exclusivo para incentivar o primeiro pedido direto pelo site.',
+    icon: Flame,
   },
   {
-    value: '+40',
-    title: 'Sabores',
-    text: 'Clássicas, especiais, doces e combos para dividir.',
-    icon: Pizza,
+    value: '3km',
+    title: 'Frete grátis',
+    text: 'Benefício para pedidos próximos, com raio promocional configurável.',
+    icon: Bike,
   },
   {
-    value: '35min',
-    title: 'Entrega média',
-    text: 'Pedido online e rota ágil para chegar quente.',
-    icon: Timer,
+    value: 'Pontos',
+    title: 'Fidelidade',
+    text: 'Compras diretas podem acumular pontos para trocar por prêmios.',
+    icon: Star,
+  },
+]
+
+const digitalMenuSteps = [
+  { title: 'Abra o cardápio', text: 'Veja sabores, combos, cupons e preços atualizados.', icon: Utensils },
+  { title: 'Escolha seus itens', text: 'Monte o pedido com pizzas, bebidas e sobremesas.', icon: ShoppingBag },
+  { title: 'Aguarde ou retire', text: 'Receba em casa ou retire no balcão no horário combinado.', icon: Bike },
+]
+
+const deliveryApps = [
+  {
+    name: 'iFood',
+    href: ifoodUrl,
+    text: 'Alternativa para quem prefere finalizar pelo app vermelho.',
+    theme: 'bg-[#ea1d2c] text-white',
+    logo: ifoodLogoWhite,
+    logoBox: 'bg-white/15',
+    logoClass: 'max-h-10 max-w-24 object-contain',
+  },
+  {
+    name: '99Food',
+    href: food99Url,
+    text: 'Canal extra para regiões atendidas pela plataforma.',
+    theme: 'bg-[#ffcc00] text-[#211713]',
+    logo: food99Logo,
+    logoBox: 'bg-[#fff7cf]',
+    logoClass: 'max-h-10 max-w-24 object-contain',
+  },
+  {
+    name: 'Keeta',
+    href: keetaUrl,
+    text: 'Mais uma opção de aplicativo para pedido e entrega.',
+    theme: 'bg-[#1f7a4d] text-white',
+    logo: keetaLogo,
+    logoBox: 'bg-white overflow-hidden',
+    logoClass: 'h-12 w-20 object-cover object-center',
+  },
+]
+
+const contactChannels = [
+  {
+    title: 'WhatsApp oficial',
+    text: 'Tire dúvidas sobre pedidos, sabores, cupons e atendimento.',
+    href: whatsappUrl,
+    cta: 'Chamar no WhatsApp',
+    logo: whatsappLogo,
+    logoClass: 'h-9 w-9 object-contain',
+    theme: 'bg-[#0f8f55] text-white shadow-[#0f8f55]/20 hover:bg-[#0a7b48]',
+    tag: 'WhatsApp',
+    tagClass: 'text-[#0f8f55]',
+    kicker: 'contato direto',
+    kickerClass: 'text-[#ffe46b]',
+  },
+  {
+    title: 'Reserva no salão',
+    text: 'Combine mesa, horário e retirada direto com a equipe.',
+    href: reservationWhatsappUrl,
+    cta: 'Reservar no WhatsApp',
+    logo: whatsappLogo,
+    logoClass: 'h-9 w-9 object-contain',
+    theme: 'bg-[#0f8f55] text-white shadow-[#0f8f55]/20 hover:bg-[#0a7b48]',
+    tag: 'Reserva',
+    tagClass: 'text-[#0f8f55]',
+    kicker: 'contato direto',
+    kickerClass: 'text-[#ffe46b]',
+  },
+  {
+    title: 'Siga no Instagram',
+    text: 'Veja novidades, sabores da semana, bastidores e promoções.',
+    href: instagramUrl,
+    cta: 'Conhecer Instagram',
+    logo: instagramLogo,
+    logoClass: 'h-9 w-9 object-contain',
+    theme: 'bg-[#bf1d72] text-white shadow-[#bf1d72]/20 hover:bg-[#a21862]',
+    tag: 'Instagram',
+    tagClass: 'text-[#bf1d72]',
+    kicker: 'rede social',
+    kickerClass: 'text-[#ffd5e9]',
   },
 ]
 
@@ -118,12 +203,6 @@ const testimonials = [
     location: 'Jardim das Flores',
     text: 'A doce de chocolate com morango surpreendeu. Bonita, bem recheada e nada enjoativa.',
   },
-]
-
-const steps = [
-  { title: 'Abra o cardápio digital', text: 'Veja sabores, combos, cupons e preços atualizados.', icon: Utensils },
-  { title: 'Escolha seus itens', text: 'Monte o pedido com pizzas, bebidas e sobremesas.', icon: ShoppingBag },
-  { title: 'Aguarde ou retire', text: 'Receba em casa ou retire no balcão no horário combinado.', icon: Bike },
 ]
 
 function App() {
@@ -208,14 +287,6 @@ function App() {
                 <ShoppingBag aria-hidden="true" size={18} />
                 Abrir cardápio digital
               </a>
-              <a
-                href={ifoodUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-[#fff8e8]"
-              >
-                Ver no iFood
-              </a>
             </nav>
           </div>
         )}
@@ -250,20 +321,11 @@ function App() {
                   -15%
                 </span>
               </a>
-              <a
-                href={ifoodUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#2b1711]/15 bg-white/70 px-6 py-4 text-sm font-black uppercase tracking-[0.1em] text-[#2b1711] transition hover:-translate-y-0.5 hover:bg-white"
-              >
-                <img src={ifoodLogoRed} alt="" className="h-5 w-auto" aria-hidden="true" />
-                Ver no iFood
-              </a>
             </div>
             <p className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-[#6d493d]">
               <span>Cupom de primeira compra</span>
               <span>Cardápio digital próprio</span>
-              <span>Também disponível no iFood</span>
+              <span>Até 15% mais barato</span>
             </p>
           </div>
 
@@ -302,14 +364,14 @@ function App() {
         <div className="mx-auto max-w-7xl">
           <div className="reveal mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="section-kicker text-[#f6b23d]">por que pedir aqui</p>
+              <p className="section-kicker text-[#f6b23d]">benefícios do cardápio digital</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight text-[#fff8e8] sm:text-4xl lg:text-5xl">
-                Cardápio próprio, massa artesanal e entrega rápida.
+                Comprar direto pelo site deixa o pedido mais vantajoso.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-7 text-[#e6cda5]">
-              Menos taxa, cupom de primeira compra e uma experiência de pedido
-              direta, pensada para vender sem depender só dos apps.
+              O cardápio próprio concentra cupons, preços menores, frete promocional
+              e vantagens que ajudam o cliente a pedir sem depender só dos apps.
             </p>
           </div>
 
@@ -395,86 +457,60 @@ function App() {
             ))}
           </div>
 
-          <div className="reveal mt-9 flex flex-col items-center justify-center gap-3 rounded-lg border border-[#9f3f2f]/20 bg-white/55 p-5 text-center sm:flex-row sm:text-left">
-            <p className="max-w-xl text-sm font-bold leading-7 text-[#5d4035]">
-              Use <span className="text-[#9f3f2f]">LOREM15</span> na primeira compra pelo
-              cardápio digital e pague menos que no iFood.
-            </p>
-            <a
-              href={ifoodUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#2b1711]/15 px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-[#211713] transition hover:bg-white"
-            >
-              Ver no iFood
-              <Send aria-hidden="true" size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="promocao" className="bg-[#f7ead2] px-5 pb-18 sm:px-8 lg:pb-20">
-        <div className="reveal relative mx-auto grid max-w-7xl overflow-hidden rounded-lg bg-[#8d2f24] text-[#fff8e8] shadow-2xl shadow-[#6f241b]/20 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative z-10 p-8 sm:p-12 lg:p-14">
-            <p className="section-kicker text-[#f6b23d]">combo da semana</p>
-            <div className="mt-5 inline-flex rounded-lg bg-[#f6b23d] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#211713]">
-              cupom LOREM15 na primeira compra
+          <div className="reveal mt-10 grid overflow-hidden rounded-lg bg-[#8d2f24] text-[#fff8e8] shadow-2xl shadow-[#6f241b]/20 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="relative z-10 p-8 sm:p-10 lg:p-12">
+              <p className="section-kicker text-[#f6b23d]">combo da semana</p>
+              <div className="mt-5 inline-flex rounded-lg bg-[#f6b23d] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#211713]">
+                cupom LOREM15 na primeira compra
+              </div>
+              <h3 className="mt-5 max-w-xl text-3xl font-black leading-tight sm:text-4xl">
+                Pizza grande, refri e sobremesa com preço melhor no cardápio digital.
+              </h3>
+              <ul className="mt-7 grid gap-4 text-base font-semibold text-[#ffe6bd]">
+                {['Pizza grande especial', 'Refrigerante 2L', 'Sobremesa doce pequena'].map(
+                  (item) => (
+                    <li key={item} className="flex items-center gap-3">
+                      <BadgeCheck aria-hidden="true" className="text-[#f6b23d]" size={22} />
+                      {item}
+                    </li>
+                  ),
+                )}
+              </ul>
+              <div className="mt-8 flex flex-wrap items-end gap-4">
+                <p>
+                  <span className="block text-sm font-black uppercase tracking-[0.16em] text-[#f6b23d]">
+                    no cardápio
+                  </span>
+                  <span className="text-6xl font-black">R$ 89</span>
+                </p>
+                <a
+                  href={digitalMenuUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mb-2 inline-flex items-center gap-2 rounded-lg bg-[#f6b23d] px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#211713] transition hover:-translate-y-0.5 hover:bg-[#ffd06d]"
+                >
+                  Pedir no cardápio digital
+                  <ShoppingBag aria-hidden="true" size={18} />
+                </a>
+              </div>
             </div>
-            <h2 className="mt-5 max-w-xl text-4xl font-black leading-tight sm:text-5xl">
-              Pizza grande, refri e sobremesa com preço melhor no cardápio digital.
-            </h2>
-            <ul className="mt-8 grid gap-4 text-base font-semibold text-[#ffe6bd]">
-              {['Pizza grande especial', 'Refrigerante 2L', 'Sobremesa doce pequena'].map(
-                (item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <BadgeCheck aria-hidden="true" className="text-[#f6b23d]" size={22} />
-                    {item}
-                  </li>
-                ),
-              )}
-            </ul>
-            <div className="mt-8 flex flex-wrap items-end gap-4">
-              <p>
-                <span className="block text-sm font-black uppercase tracking-[0.16em] text-[#f6b23d]">
-                  no cardápio
-                </span>
-                <span className="text-6xl font-black">R$ 89</span>
-              </p>
-              <a
-                href={digitalMenuUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mb-2 inline-flex items-center gap-2 rounded-lg bg-[#f6b23d] px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#211713] transition hover:-translate-y-0.5 hover:bg-[#ffd06d]"
-              >
-                Pedir no cardápio digital
-                <ShoppingBag aria-hidden="true" size={18} />
-              </a>
+            <div className="relative min-h-80 bg-[#6f241b] p-4 lg:min-h-full">
+              <img
+                src={heroPizza}
+                alt="Pizza do combo da semana"
+                className="h-full w-full rounded-lg object-cover"
+                loading="lazy"
+              />
             </div>
           </div>
-          <div className="relative min-h-80 bg-[#6f241b] p-4 lg:min-h-full">
-            <img
-              src={heroPizza}
-              alt="Pizza do combo da semana"
-              className="h-full w-full rounded-lg object-cover"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
 
-      <section className="px-5 py-18 sm:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="reveal mx-auto max-w-3xl text-center">
-            <p className="section-kicker text-[#9f3f2f]">como pedir</p>
-            <h2 className="section-title">Três passos até finalizar online.</h2>
-          </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {steps.map((step, index) => {
+            {digitalMenuSteps.map((step, index) => {
               const Icon = step.icon
               return (
                 <div
                   key={step.title}
-                  className="reveal relative border-l-4 border-[#9f3f2f] bg-white/50 p-6 md:border-l-0 md:border-t-4"
+                  className="reveal relative border-l-4 border-[#9f3f2f] bg-white/55 p-6 md:border-l-0 md:border-t-4"
                 >
                   <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-lg bg-[#211713] text-[#f6b23d]">
                     <Icon aria-hidden="true" size={28} />
@@ -487,6 +523,181 @@ function App() {
                 </div>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      <section id="apps" className="bg-[#211713] px-5 py-18 text-[#fff8e8] sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <p className="section-kicker text-[#f6b23d]">apps de pedido</p>
+              <h2 className="max-w-3xl text-3xl font-black leading-tight text-[#fff8e8] sm:text-5xl">
+                Também disponível nos principais aplicativos.
+              </h2>
+            </div>
+            <div className="max-w-md">
+              <p className="text-xl font-black leading-tight text-[#f6b23d]">
+                Peça no cardápio digital, é mais barato.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-[#e6cda5]">
+                Os apps aparecem como alternativa para quem já usa essas plataformas.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {deliveryApps.map((app) => (
+              <a
+                key={app.name}
+                href={app.href}
+                target="_blank"
+                rel="noreferrer"
+                className={`reveal group flex min-h-56 flex-col justify-between rounded-lg p-6 shadow-xl shadow-black/15 transition hover:-translate-y-1 ${app.theme}`}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  {app.logo ? (
+                    <span
+                      className={`flex h-14 min-w-20 items-center justify-center rounded-lg px-3 py-2 shadow-sm ${app.logoBox}`}
+                    >
+                      <img
+                        src={app.logo}
+                        alt=""
+                        className={app.logoClass}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  ) : (
+                    <span className="rounded-lg bg-white/20 px-3 py-2 text-lg font-black">
+                      {app.name}
+                    </span>
+                  )}
+                  <Send aria-hidden="true" size={22} className="transition group-hover:translate-x-1" />
+                </div>
+                <div>
+                  <p className="text-sm font-black uppercase tracking-[0.16em] opacity-80">
+                    faça seu pedido no
+                  </p>
+                  <h3 className="mt-2 text-4xl font-black">{app.name}</h3>
+                  <p className="mt-4 text-sm font-semibold leading-7 opacity-85">{app.text}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contatos" className="paper-texture px-5 py-18 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="reveal mx-auto max-w-3xl text-center">
+            <p className="section-kicker text-[#9f3f2f]">contatos diretos</p>
+            <h2 className="section-title">WhatsApp para dúvidas, pedidos e reservas.</h2>
+            <p className="mt-4 text-base leading-8 text-[#6d493d]">
+              Dois caminhos rápidos para atendimento humano, sem disputar espaço com
+              o cardápio digital.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {contactChannels.map((channel) => {
+              return (
+                <a
+                  key={channel.title}
+                  href={channel.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`reveal group flex min-h-72 flex-col justify-between overflow-hidden rounded-lg p-7 shadow-2xl transition hover:-translate-y-1 ${channel.theme}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-white/15">
+                      {channel.logo ? (
+                        <img
+                          src={channel.logo}
+                          alt=""
+                          className={channel.logoClass}
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Send aria-hidden="true" size={28} />
+                      )}
+                    </div>
+                    <span
+                      className={`rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.12em] ${channel.tagClass}`}
+                    >
+                      {channel.tag}
+                    </span>
+                  </div>
+                  <div>
+                    <p className={`text-sm font-black uppercase tracking-[0.16em] ${channel.kickerClass}`}>
+                      {channel.kicker}
+                    </p>
+                    <h3 className="mt-3 text-4xl font-black">{channel.title}</h3>
+                    <p className="mt-4 max-w-xl text-base font-semibold leading-8 text-white/85">
+                      {channel.text}
+                    </p>
+                    <span className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-[#0f8f55]">
+                      {channel.cta}
+                      <Send aria-hidden="true" size={16} className="transition group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </a>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="localizacao" className="px-5 py-20 sm:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="reveal overflow-hidden rounded-lg shadow-2xl shadow-[#5f3327]/15">
+            <img
+              src={storefrontImage}
+              alt="Fachada da Pizzaria Lorem Ipsum"
+              className="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div className="reveal">
+            <p className="section-kicker text-[#9f3f2f]">localização e atendimento</p>
+            <h2 className="section-title">Retire no balcão ou receba nos bairros próximos.</h2>
+            <div className="mt-8 grid gap-4">
+              <p className="info-row">
+                <MapPin aria-hidden="true" />
+                Rua das Fornalhas, 123 - Centro
+              </p>
+              <p className="info-row">
+                <Bike aria-hidden="true" />
+                Centro, Vila Aurora, Jardim das Flores e arredores
+              </p>
+              <p className="info-row">
+                <Clock aria-hidden="true" />
+                Segunda a domingo, das 18h às 23h30
+              </p>
+              <p className="info-row">
+                <ChefHat aria-hidden="true" />
+                Retirada no balcão e delivery rápido
+              </p>
+            </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#211713] px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#fff8e8] transition hover:-translate-y-0.5 hover:bg-[#9f3f2f]"
+              >
+                <Navigation aria-hidden="true" size={18} />
+                Abrir no Google Maps
+              </a>
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#2b1711]/15 bg-white/60 px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#211713] transition hover:-translate-y-0.5 hover:bg-white"
+              >
+                <Send aria-hidden="true" size={18} />
+                Ver Instagram
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -529,61 +740,6 @@ function App() {
         </div>
       </section>
 
-      <section id="localizacao" className="px-5 py-20 sm:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="reveal overflow-hidden rounded-lg shadow-2xl shadow-[#5f3327]/15">
-            <img
-              src={storefrontImage}
-              alt="Fachada da Pizzaria Lorem Ipsum"
-              className="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div className="reveal">
-            <p className="section-kicker text-[#9f3f2f]">localização e atendimento</p>
-            <h2 className="section-title">Retire no balcão ou receba nos bairros próximos.</h2>
-            <div className="mt-8 grid gap-4">
-              <p className="info-row">
-                <MapPin aria-hidden="true" />
-                Rua das Fornalhas, 123 - Centro
-              </p>
-              <p className="info-row">
-                <Bike aria-hidden="true" />
-                Centro, Vila Aurora, Jardim das Flores e arredores
-              </p>
-              <p className="info-row">
-                <Clock aria-hidden="true" />
-                Segunda a domingo, das 18h as 23h30
-              </p>
-              <p className="info-row">
-                <ChefHat aria-hidden="true" />
-                Retirada no balcão e delivery rápido
-              </p>
-            </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#211713] px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#fff8e8] transition hover:-translate-y-0.5 hover:bg-[#9f3f2f]"
-              >
-                <Navigation aria-hidden="true" size={18} />
-                Abrir no Google Maps
-              </a>
-              <a
-                href={digitalMenuUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#2b1711]/15 bg-white/60 px-5 py-4 text-sm font-black uppercase tracking-[0.08em] text-[#211713] transition hover:-translate-y-0.5 hover:bg-white"
-              >
-                <ShoppingBag aria-hidden="true" size={18} />
-                Abrir cardápio
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="bg-[#211713] px-5 py-20 text-[#fff8e8] sm:px-8 lg:py-24">
         <div className="reveal mx-auto max-w-4xl text-center">
           <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-lg bg-[#f6b23d] text-[#211713]">
@@ -596,7 +752,7 @@ function App() {
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#e6cda5]">
             Primeira compra com desconto e preços até 15% menores do que no iFood.
           </p>
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-9 flex justify-center">
             <a
               href={digitalMenuUrl}
               target="_blank"
@@ -608,15 +764,6 @@ function App() {
               <span className="rounded-md bg-[#f6b23d] px-2 py-1 text-xs text-[#211713]">
                 -15%
               </span>
-            </a>
-            <a
-              href={ifoodUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-3 rounded-lg border border-white/15 px-8 py-5 text-base font-black uppercase tracking-[0.1em] text-[#fff8e8] transition hover:-translate-y-0.5 hover:bg-white/10"
-            >
-              <img src={ifoodLogoWhite} alt="" className="h-6 w-6 object-contain" aria-hidden="true" />
-              Ver no iFood
             </a>
           </div>
         </div>
@@ -642,7 +789,7 @@ function App() {
           <div>
             <p className="footer-title">Atendimento</p>
             <p className="footer-text">Rua das Fornalhas, 123 - Centro</p>
-            <p className="footer-text">Todos os dias, 18h as 23h30</p>
+            <p className="footer-text">Todos os dias, 18h às 23h30</p>
           </div>
           <div>
             <p className="footer-title">Links</p>
@@ -654,8 +801,20 @@ function App() {
               <Bike aria-hidden="true" size={18} />
               iFood
             </a>
+            <a href={food99Url} target="_blank" rel="noreferrer" className="footer-link">
+              <Bike aria-hidden="true" size={18} />
+              99Food
+            </a>
+            <a href={keetaUrl} target="_blank" rel="noreferrer" className="footer-link">
+              <Bike aria-hidden="true" size={18} />
+              Keeta
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="footer-link">
+              <img src={whatsappLogo} alt="" className="h-5 w-5 object-contain" aria-hidden="true" />
+              WhatsApp
+            </a>
             <a href={instagramUrl} target="_blank" rel="noreferrer" className="footer-link">
-              <Send aria-hidden="true" size={18} />
+              <img src={instagramLogo} alt="" className="h-5 w-5 object-contain" aria-hidden="true" />
               Instagram
             </a>
           </div>
