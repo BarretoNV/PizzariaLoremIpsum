@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import {
   BadgeCheck,
   Bike,
@@ -830,6 +831,7 @@ function App() {
         <ShoppingBag aria-hidden="true" size={20} />
         Abrir cardápio digital
       </a>
+      <Analytics />
     </main>
   )
 }
