@@ -27,7 +27,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 5rem;
 }
 
 ::selection {
@@ -136,6 +136,26 @@ section[id] {
   transform: translateX(2px);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.demo-dialog::backdrop {
+  background: rgb(33 23 19 / 76%);
+  backdrop-filter: blur(4px);
+}
+
 .reveal {
   animation: reveal-up 680ms ease both;
 }
@@ -163,5 +183,11 @@ section[id] {
     animation-duration: 1ms !important;
     scroll-behavior: auto !important;
     transition-duration: 1ms !important;
+  }
+}
+
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 6rem;
   }
 }
